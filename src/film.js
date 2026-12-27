@@ -1,6 +1,6 @@
 import footage from './footage.json';
 
-const url = (i) => `/frames/${String(i).padStart(4, '0')}.webp`;
+const url = (i) => `/frames/${String(i).padStart(4, '0')}.webp?v=${footage.version}`;
 const KEEP = 36; // decoded bitmaps held at once; all 450 would need about 2.6 GB
 const PARALLEL_DECODES = 6;
 

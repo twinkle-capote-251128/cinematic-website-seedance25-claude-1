@@ -75,7 +75,7 @@ async function loader(film, hero) {
     fill.style.transform = `scaleX(${v * 0.24})`;
     count.textContent = String(Math.round(v * 100)).padStart(3, '0');
   });
-  const pace = () => line.to(Math.min(loaded, IN((performance.now() - started) / HOLD)));
+  const pace = () => line.to(Math.min(loaded, IN(Math.min(1, (performance.now() - started) / HOLD))));
   gsap.ticker.add(pace);
 
   await Promise.all([

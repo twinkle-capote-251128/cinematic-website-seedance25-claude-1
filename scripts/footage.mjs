@@ -73,7 +73,7 @@ async function prepare(hero, loader, source) {
   run(ffmpeg, ['-v', 'error', '-y', '-i', loader, '-an', '-vf', "scale='min(1280,iw)':-2", '-c:v', 'libx264', '-crf', '23', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', 'public/loader.mp4']);
   const probe = spawnSync(ffmpeg, ['-i', 'public/frames/0000.webp'], { encoding: 'utf8' }).stderr;
   const [, width, height] = probe.match(/ (\d{3,5})x(\d{3,5})/).map(Number);
-  writeFileSync('src/footage.json', JSON.stringify({ source, frames, width, height }, null, 2) + '\n');
+  writeFileSync('src/footage.json', JSON.stringify({ source, version: Date.now().toString(36), frames, width, height }, null, 2) + '\n');
   console.log(`${frames} frames at ${width}x${height}, source: ${source}`);
 }
 
