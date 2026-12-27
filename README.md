@@ -16,3 +16,7 @@ To generate the real clips with Seedance 2.5 (needs the Higgsfield CLI signed in
     npm run footage -- --resolution 720p --poster 0.99
 
 This replaces `public/frames`, `public/loader.mp4`, `public/poster.webp` and `src/footage.json`. `--poster` picks the still for phones and reduced motion, from 0 (first frame) to 1 (last). Finished downloads are kept in `footage/` and reused, so a failed run does not pay twice for a clip already saved.
+
+## Deploys
+
+Pushing to `main` deploys to https://vesk-09.vercel.app through Vercel.
