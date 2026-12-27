@@ -1,0 +1,137 @@
+:root {
+  --black: #000;
+  --bone: #efeae0;
+  --magenta: #ff0a78;
+  --ghost-m: rgb(255 10 120 / 0.6);
+  --ghost-c: rgb(0 200 255 / 0.6);
+  --in: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(1rem, 2.2vw, 3rem);
+  --hero-size: clamp(3.2rem, min(17vw, 31svh), 44rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { overflow-x: clip; background: var(--black); color: var(--bone); -webkit-text-size-adjust: 100%; }
+html.lenis { height: auto; }
+.lenis.lenis-stopped { overflow: clip; }
+body { background: var(--black); overflow-x: clip; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 0.5em; }
+
+.display {
+  --wdth: 125;
+  font-family: 'Archivo';
+  font-weight: 900;
+  font-variation-settings: 'wdth' var(--wdth);
+  line-height: 0.78;
+  letter-spacing: -0.088em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-kerning: normal;
+  text-shadow: -1px 0 var(--ghost-m), 1px 0 var(--ghost-c);
+}
+.mono {
+  font-family: 'Martian Mono';
+  font-size: clamp(0.625rem, 0.56rem + 0.22vw, 0.9rem);
+  font-stretch: 112.5%;
+  line-height: 1.7;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* One mask per line. It clips top and bottom only, so type can still bleed off the sides. */
+.ln { display: block; clip-path: inset(-0.04em -100vw -0.02em -100vw); }
+.ln__in { display: block; will-change: transform; }
+.display .ln { padding-top: 0.04em; }
+
+/* Hero */
+.hero { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--black); }
+.hero__stage, .hero__skew, .hero__push { position: absolute; inset: 0; }
+.hero__skew, .hero__push { will-change: transform; }
+.hero__media {
+  position: absolute; left: 50%; top: 50%;
+  width: max(100vw, min(178svh, 175vw)); height: auto;
+  translate: -50% -50%;
+}
+.hero__film { display: none; }
+.scrub .hero__film { display: block; }
+.scrub .hero__poster { visibility: hidden; }
+
+.nav {
+  position: absolute; z-index: 3; inset: 0 0 auto; padding: var(--pad);
+  display: flex; justify-content: space-between;
+}
+.nav nav { display: flex; gap: clamp(1.5rem, 3vw, 4rem); }
+.nav a, .end a { position: relative; padding-block: 0.4em; }
+.nav a::after, .end a::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 1px; background: currentColor;
+  transform: scaleX(var(--wipe, 0)); transform-origin: var(--wipe-from, left) center;
+}
+html:not(.springs) :is(.nav, .end) a:is(:hover, :focus-visible)::after { --wipe: 1; }
+
+.hero__title { font-size: var(--hero-size); }
+.ln--top { position: absolute; left: -0.1em; top: calc(var(--pad) + 3.6rem); }
+.ln--bottom { position: absolute; left: -0.07em; bottom: -0.12em; font-size: 1.14em; }
+.hero__beat { position: absolute; right: -0.02em; bottom: -0.12em; font-size: var(--hero-size); visibility: hidden; }
+.hero__note { position: absolute; left: var(--pad); bottom: calc(var(--hero-size) * 0.8 + 1.6rem); }
+.hero__cta { position: absolute; right: var(--pad); bottom: calc(var(--hero-size) * 0.8 + 1.6rem); z-index: 2; }
+.btn {
+  display: block; padding: 1.35em 2em 1.3em; background: var(--bone); color: var(--black);
+  will-change: transform;
+}
+.btn span { display: block; }
+
+/* Numbers */
+.numbers { position: relative; padding-block: clamp(9rem, 34vh, 26rem) clamp(8rem, 30vh, 24rem); overflow: clip; }
+.num + .num { margin-top: clamp(9rem, 38vh, 30rem); }
+.num__fig { font-size: clamp(8rem, 38vw, 100rem); margin-left: -0.06em; font-variant-numeric: tabular-nums; }
+.num:first-of-type .num__fig { font-size: clamp(6rem, 31vw, 82rem); }
+.num__fig .ln { clip-path: inset(-0.04em -100vw -0.12em -100vw); }
+.num__label { padding: clamp(1.4rem, 2.6vw, 3rem) var(--pad) 0; }
+.num--right { text-align: right; }
+.num--right .num__fig { margin: 0 -0.05em 0 0; }
+
+/* End */
+.end { position: relative; overflow: clip; }
+.end__row { display: flex; flex-wrap: wrap; gap: 0.5em 2em; justify-content: space-between; align-items: baseline; padding: var(--pad); }
+.end__mark { font-size: clamp(5rem, 33.5vw, 90rem); margin: 0 0 -0.12em -0.05em; }
+
+/* Loader */
+.loader { position: fixed; inset: 0; z-index: 20; display: none; }
+.js .loader { display: block; }
+.js .loader.is-done { display: none; }
+.loader__clip, .loader__half canvas { position: absolute; left: 0; width: 100vw; height: 100vh; height: 100lvh; object-fit: cover; }
+.loader__clip { top: 0; background: var(--black); }
+.loader__half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; will-change: transform; }
+.loader__half--top { top: 0; }
+.loader__half--bottom { bottom: 0; }
+.loader__half canvas { visibility: hidden; background: var(--black); height: 200%; }
+.loader__half--top canvas { top: 0; }
+.loader__half--bottom canvas { bottom: 0; }
+.is-split .loader__half canvas { visibility: visible; }
+.is-split .loader__clip { visibility: hidden; }
+.loader__mark { position: absolute; left: 0; right: 0; bottom: 0.2em; text-align: center; font-size: clamp(3.4rem, 9vw, 14rem); }
+.loader__count { position: absolute; left: 0; right: 0; top: 1.4rem; text-align: center; font-variant-numeric: tabular-nums; }
+.loader__line { position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
+.loader__line b { position: absolute; inset: 0; background: var(--magenta); transform: scaleX(0); }
+
+/* Atmosphere */
+.vignette, .grain { position: fixed; inset: 0; pointer-events: none; }
+.vignette { z-index: 8; background: radial-gradient(ellipse 78% 82% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.28) 82%, rgb(0 0 0 / 0.62) 100%); }
+.grain {
+  z-index: 30; opacity: 0.06; background-size: 220px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1.45'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1.45'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1.45'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cursor { position: fixed; z-index: 40; left: 0; top: 0; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; pointer-events: none; display: none; background: var(--bone); }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor .cursor { display: block; }
+/* Greyscale before the invert keeps the interface monochrome over coloured footage. */
+.cursor.is-over { background: transparent; -webkit-backdrop-filter: grayscale(1) invert(1); backdrop-filter: grayscale(1) invert(1); }
+
+@media (max-width: 820px) {
+  .ln--top { top: calc(var(--pad) + 3.2rem); }
+  .hero__cta { bottom: calc(var(--hero-size) * 0.8 + 1.4rem); }
+  .hero__note { bottom: calc(var(--hero-size) * 0.8 + 7rem); }
+}
+@media (prefers-reduced-motion: reduce) { .js .loader { display: none; } }

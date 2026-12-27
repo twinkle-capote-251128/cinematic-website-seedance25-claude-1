@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VESK 09. Out of nothing.</title>
+    <meta name="description" content="VESK 09. A performance car, one light, no showroom." />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23000' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23EFEAE0' d='M3 7h9l4 11 4-11h9l-9 19h-8z'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,900&family=Martian+Mono:wdth,wght@112.5,400&display=block" rel="stylesheet" />
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true">
+      <video class="loader__clip" src="/loader.mp4" muted playsinline preload="auto"></video>
+      <div class="loader__half loader__half--top">
+        <canvas></canvas>
+        <p class="loader__mark display">VESK</p>
+      </div>
+      <div class="loader__half loader__half--bottom">
+        <canvas></canvas>
+        <p class="loader__count mono">000</p>
+      </div>
+      <i class="loader__line"><b></b></i>
+    </div>
+
+    <main>
+      <section class="hero" id="film" aria-label="The film">
+        <div class="hero__stage">
+          <div class="hero__skew">
+            <div class="hero__push">
+              <img class="hero__media hero__poster" alt="A low black performance car in a dark studio, lit magenta on one side and cyan on the other" />
+              <canvas class="hero__media hero__film" aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <header class="nav mono">
+          <a href="#film">Vesk</a>
+          <nav aria-label="Main">
+            <a href="#numbers">Numbers</a>
+            <a href="#end">End</a>
+          </nav>
+        </header>
+
+        <h1 class="hero__title display" aria-label="Out of nothing">
+          <span class="ln ln--top" aria-hidden="true"><span class="ln__in" data-scramble>Out of</span></span>
+          <span class="ln ln--bottom" aria-hidden="true"><span class="ln__in" data-scramble>Nothing</span></span>
+        </h1>
+        <p class="hero__beat display"><span class="ln"><span class="ln__in">One light</span></span></p>
+
+        <p class="hero__note mono">
+          <span class="ln"><span class="ln__in">Vesk 09</span></span>
+          <span class="ln"><span class="ln__in" data-hint>Scroll to turn it</span></span>
+        </p>
+        <div class="hero__cta"><a class="btn mono" href="#numbers"><span>See the numbers</span></a></div>
+      </section>
+
+      <section class="numbers" id="numbers">
+        <h2 class="sr">The numbers</h2>
+        <div class="num">
+          <p class="num__fig display"><span class="sr">1,204</span><span class="ln" aria-hidden="true"><span class="ln__in" data-count="1204">1,204</span></span></p>
+          <p class="num__label mono"><span class="ln"><span class="ln__in">Horsepower</span></span><span class="ln"><span class="ln__in">All of it rear</span></span></p>
+        </div>
+        <div class="num num--right">
+          <p class="num__fig display"><span class="sr">1.9</span><span class="ln" aria-hidden="true"><span class="ln__in" data-count="1.9">1.9</span></span></p>
+          <p class="num__label mono"><span class="ln"><span class="ln__in">Seconds to 100</span></span><span class="ln"><span class="ln__in">Breathe out first</span></span></p>
+        </div>
+        <div class="num">
+          <p class="num__fig display"><span class="sr">412</span><span class="ln" aria-hidden="true"><span class="ln__in" data-count="412">412</span></span></p>
+          <p class="num__label mono"><span class="ln"><span class="ln__in">Kilometres an hour</span></span><span class="ln"><span class="ln__in">Then the road ends</span></span></p>
+        </div>
+        <div class="num num--right">
+          <p class="num__fig display"><span class="sr">99</span><span class="ln" aria-hidden="true"><span class="ln__in" data-count="99">99</span></span></p>
+          <p class="num__label mono"><span class="ln"><span class="ln__in">Built</span></span><span class="ln"><span class="ln__in">Then lights out</span></span></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="end" id="end">
+      <div class="end__row mono"><span>A car that does not exist</span><a href="#film">Run it again</a></div>
+      <p class="end__mark display" aria-hidden="true">Vesk</p>
+    </footer>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
